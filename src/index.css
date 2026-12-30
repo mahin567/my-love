@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #120d14;
+  --color-panel: #1f1621;
+  --color-cream: #f7ecd9;
+  --color-gold: #f4c766;
+  --color-rose: #f08ca0;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body { background: var(--color-night); }
+
+.love-marquee { animation: love-marquee 60s linear infinite; }
+.love-marquee:hover { animation-play-state: paused; }
+@keyframes love-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .love-marquee { animation: none; } }
+
+.heartbeat { animation: heartbeat 1.6s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.09); } }
+.rise { animation: rise 1.6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { .heartbeat, .rise { animation: none; } }
